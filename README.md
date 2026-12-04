@@ -16,7 +16,8 @@ hệ thống cổ phiếu (vn-trading-agent). Vốn 100 triệu đồng, sụt g
 3. Tỷ trọng mục tiêu = tín hiệu × 15% ÷ biến động 60 ngày (năm), tối đa 100% vốn; thực hiện sáng hôm sau.
 4. Ghi sổ `so_giay/b1.csv` (vốn khởi điểm 1,0 = 100 triệu đồng, phí 0,10% + trượt 0,05%) và gửi Telegram.
 
-Hết chạy giấy không tự chuyển sang tiền thật: tiêu chí cổng C ở `docs/phieu_cong_C_B1.md` (chấm 20/02/2027).
+Hết chạy giấy không tự chuyển sang tiền thật: tiêu chí cổng C ở `docs/phieu_cong_C_B1.md` (duyệt 04/12/2026), chấm
+một lần sáng 20/02/2027 bằng workflow chạy tay "B1 chấm cổng C" (`cta cong-c`).
 
 Biến kho `USDT_VND` (mặc định 26000) để quy đổi lệnh sang USDT. Hệ thống "Lớp bối cảnh + BOS hai chiều" bên dưới đã
 trượt kiểm định và không dùng.

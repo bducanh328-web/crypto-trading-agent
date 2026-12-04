@@ -173,6 +173,13 @@ def main(argv: list[str] | None = None) -> int:
     gy.add_argument("--summary", default="")
     gy.set_defaults(func=lambda a: __import__("crypto_agent.xuhuong.giay", fromlist=["x"]).main_args(a))
 
+    cc = sub.add_parser("cong-c", help="Chấm cổng C của B1 theo docs/phieu_cong_C_B1.md (một lần, 20/02/2027)")
+    cc.add_argument("--so", default="so_giay/b1.csv")
+    cc.add_argument("--den", default="2027-02-19", help="nến cuối được chấm (kéo dài vì C5 thì đổi ngày)")
+    cc.add_argument("--thu", action="store_true", help="xem thử trước ngày chấm, không ghi tệp")
+    cc.add_argument("--summary", default="")
+    cc.set_defaults(func=lambda a: __import__("crypto_agent.xuhuong.cong_c", fromlist=["x"]).main_args(a))
+
     k = sub.add_parser("hop-dong", help="In các trường của danh sách hợp đồng Bitunix (kiểm tra nguồn)")
     k.add_argument("ma", nargs="*")
     k.set_defaults(func=cmd_hop_dong)
