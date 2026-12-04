@@ -1,6 +1,6 @@
 # Phiếu cổng C · B1 (BTC giao ngay theo xu hướng): từ chạy giấy sang tiền thật
 
-**Trạng thái:** chờ chủ bot duyệt (soạn 04/12/2026). Gộp phiếu này vào repo **không** phải là duyệt.
+**Trạng thái:** chủ bot **Duyệt 04/12/2026** (soạn cùng ngày). Từ đây không sửa tiêu chí, ngưỡng hay cách đo.
 **Đối tượng:** B1 đúng đặc tả 3 (chốt trước 23/11/2026), sổ `so_giay/b1.csv`. Phiếu không đổi quy tắc B1.
 
 ## Vì sao cần phiếu
@@ -58,8 +58,15 @@ lại trên sổ cũ sau khi sửa.
 
 ## Cách chạy (sau khi duyệt)
 
-Viết `cta cong-c` (chỉ đọc sổ và giá, không đổi B1): in bảng C1–C5, ghi `so_giay/cong_c_<ngày>.md`. Chạy **một lần**
-sáng 20/02/2027 qua workflow chạy tay. C6 chủ bot tự điền.
+`cta cong-c` (`src/crypto_agent/xuhuong/cong_c.py`, chỉ đọc sổ và giá, không đổi B1): in bảng C1–C5, ghi
+`so_giay/cong_c_<ngày>.md`. Chạy **một lần** sáng 20/02/2027 bằng workflow chạy tay "B1 chấm cổng C" (để mặc định
+nến 2027-02-19). C6 chủ bot tự điền. Lệnh từ chối chạy chính thức khi sổ chưa tới ngày chấm; `--thu` chỉ để xem thử,
+không ghi tệp.
+
+Chi tiết cách đo đã chốt trong mã: C2 chạy `engine.simulate` với giá và tỷ trọng mục tiêu ghi trong sổ (phí giao ngay
+0,10% + trượt 0,05%, không funding), so vốn cuối và tỷ trọng sau thực hiện từng ngày. C3 lấy BTCUSDT giao ngay từ
+`data.binance.vision/data/spot` (tệp tháng, thiếu thì tệp ngày); ngày nào trong sổ không có giá giao ngay tính là
+thiếu số liệu. C5 đếm ngày cột `lenh` là "mua" hoặc "bán".
 
 ## Kết quả (điền sau ngày chấm)
 

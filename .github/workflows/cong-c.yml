@@ -1,0 +1,41 @@
+name: B1 chấm cổng C (chạy tay, một lần)
+
+# Phiếu docs/phieu_cong_C_B1.md: chạy MỘT lần sáng 20/02/2027 (nến cuối 2027-02-19).
+# Nếu C5 chưa đạt và phải kéo dài chạy giấy: chạy lại với ngày kéo dài.
+on:
+  workflow_dispatch:
+    inputs:
+      den:
+        description: "Nến cuối được chấm (yyyy-mm-dd)"
+        default: "2027-02-19"
+      thu:
+        description: "Chỉ xem thử, không ghi kết quả"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: b1-giay
+  cancel-in-progress: false
+
+jobs:
+  cong-c:
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Chấm C1–C5
+        run: cta cong-c --den "${{ inputs.den }}" --summary "$GITHUB_STEP_SUMMARY" ${{ inputs.thu && '--thu' || '' }}
+      - name: Lưu kết quả
+        if: ${{ !inputs.thu }}
+        run: |
+          git config user.name "b1-bot"
+          git config user.email "b1-bot@users.noreply.github.com"
+          git add so_giay/
+          git diff --cached --quiet || (git commit -m "Cổng C B1: kết quả chấm ${{ inputs.den }}" && git push)
